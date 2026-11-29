@@ -1,0 +1,50 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    ":timezone(Asia/Tokyo)",
+    // GitHub Actions を commit SHA で固定し、コメントのバージョンも一緒に更新する。
+    "helpers:pinGitHubActionDigestsToSemver",
+  ],
+  labels: ["dependencies"],
+  // PR を開くのは週末だけにして、レビューの手間をまとめる。
+  schedule: ["* * * * 0,6"],
+  // 公開直後の版は取り下げや乗っ取りの危険があるので、3日待ってから PR にする。
+  minimumReleaseAge: "3 days",
+  // main への merge は本番デプロイになるので、自動 merge はしない。
+  automerge: false,
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["* * 1 * *"],
+  },
+  packageRules: [
+    {
+      // void、Vite+、better-auth は互いの版に依存するので、まとめて上げる。
+      // vite は npm:@voidzero-dev/vite-plus-core の別名で、overrides にも同じ指定がある。
+      groupName: "void and vite-plus",
+      matchPackageNames: [
+        "void",
+        "@void/**",
+        "vite-plus",
+        "vite",
+        "@voidzero-dev/**",
+        "@better-auth/**",
+        "better-auth",
+      ],
+    },
+    {
+      groupName: "react",
+      matchPackageNames: ["react", "react-dom", "@types/react", "@types/react-dom"],
+    },
+    {
+      groupName: "radix-ui",
+      matchPackageNames: ["@radix-ui/**"],
+    },
+    {
+      // メジャーでない GitHub Actions はまとめて1本の PR にする。
+      groupName: "github actions",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+    },
+  ],
+}
