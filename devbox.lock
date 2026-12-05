@@ -1,41 +1,51 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "bun@latest": {
-      "last_modified": "2026-11-20T15:12:34Z",
-      "resolved": "github:NixOS/nixpkgs/9996594bd38077de6a018ec17453ba3d99182787#bun",
+    "bun@0.8.1": {
+      "last_modified": "2023-09-06T20:35:33Z",
+      "resolved": "github:NixOS/nixpkgs/efd23a1c9ae8c574e2ca923c2b2dc336797f4cc4#bun",
       "source": "devbox-search",
-      "version": "1.4.4",
+      "version": "0.8.1",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6l3zg6ifzw9148s3qswbv6nxfvdmcrl5-bun-1.4.4",
+              "path": "/nix/store/v8df40ip0p9536w5b0kdvy4qic3hb6id-bun-0.8.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6l3zg6ifzw9148s3qswbv6nxfvdmcrl5-bun-1.4.4"
+          "store_path": "/nix/store/v8df40ip0p9536w5b0kdvy4qic3hb6id-bun-0.8.1"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/h7a4iym1r9hwicz8c7qcw13z7l4g4bfz-bun-1.4.4",
+              "path": "/nix/store/phif2j93bw74adanwa21gsfarfmjwq99-bun-0.8.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/h7a4iym1r9hwicz8c7qcw13z7l4g4bfz-bun-1.4.4"
+          "store_path": "/nix/store/phif2j93bw74adanwa21gsfarfmjwq99-bun-0.8.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/hph0v5qqpc0j2ricj2kf97vvzvnl67w7-bun-0.8.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/hph0v5qqpc0j2ricj2kf97vvzvnl67w7-bun-0.8.1"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/0gk371kgjyv7s0az07hxjrl8g9k0pf3m-bun-1.4.4",
+              "path": "/nix/store/sxahgwj5ji01ih5vkafw2hlkizacixfl-bun-0.8.1",
               "default": true
             }
           ],
-          "store_path": "/nix/store/0gk371kgjyv7s0az07hxjrl8g9k0pf3m-bun-1.4.4"
+          "store_path": "/nix/store/sxahgwj5ji01ih5vkafw2hlkizacixfl-bun-0.8.1"
         }
       }
     },
