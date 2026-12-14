@@ -8,6 +8,8 @@
   ],
   labels: ["dependencies"],
   // PR を開くのは週末だけにして、レビューの手間をまとめる。
+  assignees: ["happa0827"],
+  // 個人開発のため自分が必ず担当
   schedule: ["* * * * 0,6"],
   // 公開直後の版は取り下げや乗っ取りの危険があるので、3日待ってから PR にする。
   minimumReleaseAge: "3 days",
