@@ -1,6 +1,7 @@
 // アカウントの種類を選ぶ。種類のないアカウント（新しく登録した人と、種類ができる前からの人）は、ここへ移される。
 import { defineHandler, defineHead, type InferProps } from "void";
 import { getUser } from "void/auth";
+import type { Href } from "void/routes";
 import { safeNext } from "../src/safe-next";
 import { getMember } from "../src/server/family";
 
@@ -12,7 +13,8 @@ export const loader = defineHandler(async (c) => {
   // ログインのあとも、/welcome から元の移動先へ進めるように、next を付けたまま戻す
   if (!user)
     return c.redirect(`/?next=${encodeURIComponent(`/welcome?next=${encodeURIComponent(next)}`)}`);
-  if (await getMember(user.id)) return c.redirect(next);
+  // safeNext で同一オリジンの経路に絞っている。
+  if (await getMember(user.id)) return c.redirect(next as Href);
   return { name: user.name, next };
 });
 

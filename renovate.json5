@@ -23,7 +23,9 @@
     {
       // void、Vite+、better-auth は互いの版に依存するので、まとめて上げる。
       // vite は npm:@voidzero-dev/vite-plus-core の別名で、overrides にも同じ指定がある。
+      // Vite+ と core ではメジャー番号が異なるため、core のメジャー更新も同じ PR に入れる。
       groupName: "void and vite-plus",
+      separateMajorMinor: false,
       matchPackageNames: [
         "void",
         "@void/**",

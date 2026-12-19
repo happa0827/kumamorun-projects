@@ -3,13 +3,15 @@
 // GitHub への問い合わせは Cloudflare に10分キャッシュさせ、API の回数制限に当たらないようにする。
 // 見つからなければリリースのページへ移動させる（そこから手で選べる）。
 import { defineHandler } from "void";
+import type { Href } from "void/routes";
 
 const REPO = "happa0827/kumamorun-app";
 const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`;
 const INSTALLER = /_x64-setup\.exe$/;
 
 export const GET = defineHandler(async (c) => {
-  return c.redirect((await installerUrl()) ?? RELEASES_PAGE, 302);
+  // GitHub Releases API が返す公開 URL。なければリリース一覧へ移動する。
+  return c.redirect(((await installerUrl()) ?? RELEASES_PAGE) as Href, 302);
 });
 
 async function installerUrl(): Promise<string | null> {
