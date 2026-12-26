@@ -24,7 +24,7 @@
     "@types/react-dom": "^19.2.3",
     "@void/react": "1.17.1",
     "devalue": "^6.0.4",
-    "oxc-transform-react": "^0.163.0",
+    "oxc-transform-react": "^0.164.0",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vite-plus": "1.11.0",
