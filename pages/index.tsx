@@ -14,7 +14,7 @@ export default function HomePage(props: Props) {
     return (
       <div className="auth-wrap">
         <AuthScreen
-          providers={props.providers}
+          googleClientId={props.googleClientId}
           next={safeNext(props.next)}
           emailCode={props.emailCode}
         />

@@ -6,6 +6,7 @@
 import {
   useCallback,
   useEffect,
+  useEffectEvent,
   useId,
   useLayoutEffect,
   useRef,
@@ -31,7 +32,7 @@ import { motionTokens } from "@/components/arc/lib/motion-tokens";
 import { OtpInput } from "@/components/arc/otp-input/otp-input";
 import styles from "@/components/arc/blocks/sign-in/sign-in.module.css";
 import { authClient } from "../auth-client";
-import type { OAuthProvider } from "../oauth";
+import { showGoogleOneTap } from "../google-one-tap";
 
 type Step = "email" | "code" | "done";
 type Method = "code" | "passkey" | "google";
@@ -263,16 +264,16 @@ function GoogleLogo() {
 }
 
 export function AuthScreen({
-  providers,
+  googleClientId,
   next,
   emailCode,
 }: {
-  providers: OAuthProvider[];
+  googleClientId: string | null;
   next: string;
   /** メールのコードでのログインを出すか。開発のときだけ true（auth.ts と揃える）。 */
   emailCode: boolean;
 }) {
-  const hasGoogle = providers.includes("google");
+  const hasGoogle = !!googleClientId;
   const id = useId();
   const reduce = !!useReducedMotion();
   const [step, setStep] = useState<Step>("email");
@@ -285,6 +286,7 @@ export function AuthScreen({
   const [error, setError] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(RESEND_SECONDS);
   const [busy, setBusy] = useState<null | "send" | Method>(null);
+  const [oneTapEnabled, setOneTapEnabled] = useState(true);
   const [account, setAccount] = useState<Account>({ name: "", email: "" });
   const [method, setMethod] = useState<Method>("code");
   const [status, setStatus] = useState("");
@@ -369,6 +371,35 @@ export function AuthScreen({
     complete({ name: user?.name ?? "", email: user?.email ?? "" }, how);
   }
 
+  const signInWithOneTap = useEffectEvent(async (credential: string) => {
+    if (!oneTapEnabled || busy || step !== "email") return;
+    setOneTapEnabled(false);
+    setBusy("google");
+    setError(null);
+    setStatus("Google でログインしています");
+    try {
+      // OAuth と同じ Google プロバイダーが、サーバーで ID トークンを検証する。
+      const { data, error } = await authClient.signIn.social({
+        provider: "google",
+        idToken: { token: credential },
+      });
+      if (!error && data && "user" in data) {
+        complete({ name: data.user.name, email: data.user.email }, "google");
+        return;
+      }
+    } catch {
+      // 通信に失敗しても、別の方法でログインし直せるようにする。
+    }
+    setBusy(null);
+    setError("Google One Tap でログインできませんでした。下のボタンからログインしてください");
+    setStatus("うまくいきませんでした");
+  });
+
+  useEffect(() => {
+    if (!googleClientId || !oneTapEnabled) return;
+    return showGoogleOneTap(googleClientId, (credential) => void signInWithOneTap(credential));
+  }, [googleClientId, oneTapEnabled]);
+
   async function sendCode() {
     const { error } = await authClient.emailOtp.sendVerificationOtp({
       email: email.trim(),
@@ -385,6 +416,7 @@ export function AuthScreen({
       emailRef.current?.focus();
       return;
     }
+    setOneTapEnabled(false);
     setBusy("send");
     setError(null);
     setStatus("コードを送っています");
@@ -457,6 +489,7 @@ export function AuthScreen({
 
   async function signInWithPasskey() {
     if (busy) return;
+    setOneTapEnabled(false);
     setBusy("passkey");
     setError(null);
     setStatus("パスキーを待っています");
@@ -472,6 +505,7 @@ export function AuthScreen({
 
   async function signInWithGoogle() {
     if (busy) return;
+    setOneTapEnabled(false);
     setBusy("google");
     setError(null);
     setStatus("Google を開いています");

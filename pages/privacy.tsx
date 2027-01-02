@@ -39,7 +39,8 @@ export default function PrivacyPage() {
       <ul>
         <li>Cloudflare：サイトとデータベースを Cloudflare Workers と D1 で動かしています。</li>
         <li>
-          Google：ログインに Google の OAuth を使います。このサービスがあなたの Gmail
+          Google：ログインに Google の OAuth と、ログイン画面にアカウントの選択肢を表示する Google
+          One Tap を使います。このサービスがあなたの Gmail
           を読んだり、あなたのアカウントからメールを送ったりすることはありません。
         </li>
         <li>
