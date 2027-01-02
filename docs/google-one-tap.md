@@ -9,3 +9,5 @@
 アプリの環境変数は既存の `AUTH_GOOGLE_CLIENT_ID` と `AUTH_GOOGLE_CLIENT_SECRET` を使います。両方が設定されている場合だけ、公開クライアント ID をログイン画面に渡します。One Tap で受け取った ID トークンは Better Auth がサーバーで検証し、従来の Google ログインと同じアカウントとセッションを使います。
 
 動作確認は、Google にログイン済みのブラウザでアプリからログアウトして行います。One Tap でログインして既存のアカウントが開くことと、プロンプトを閉じても従来の Google ボタンやパスキーでログインできることを確認してください。ブラウザの設定やユーザーが以前にプロンプトを閉じたことによって、One Tap が表示されない場合があります。
+
+`The given origin is not allowed for the given client ID.` が出たら、ブラウザのアドレスバーにある生成元（スキーム・ホスト・ポート）を、アプリの `AUTH_GOOGLE_CLIENT_ID` が指すクライアントの **承認済みの JavaScript 生成元**と照合してください。`http://localhost:5173` と `http://127.0.0.1:5173` は別の生成元です。ローカルで `http://localhost:5173` を使う場合は、ポートなしの `http://localhost` の登録も確認してください。

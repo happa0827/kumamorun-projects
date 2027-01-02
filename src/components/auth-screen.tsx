@@ -384,7 +384,7 @@ export function AuthScreen({
         idToken: { token: credential },
       });
       if (!error && data && "user" in data) {
-        complete({ name: data.user.name, email: data.user.email }, "google");
+        location.assign(next);
         return;
       }
     } catch {

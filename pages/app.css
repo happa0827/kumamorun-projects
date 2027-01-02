@@ -151,6 +151,11 @@ body {
   padding-top: 1.5rem;
 }
 
+/* Google の iframe が親のダーク配色を継承して、透明な余白が白く描画されるのを防ぐ。 */
+:root[data-theme="dark"] iframe[src^="https://accounts.google.com/gsi/iframe/select"] {
+  color-scheme: light;
+}
+
 /* 区切りの箱。見出し、説明、中身を縦に並べる。 */
 .panel {
   display: grid;
