@@ -39,10 +39,13 @@ export default function PrivacyPage() {
       <ul>
         <li>Cloudflare：サイトとデータベースを Cloudflare Workers と D1 で動かしています。</li>
         <li>
-          Google：ログインに Google の OAuth を使います。購入の通知メールは、運営者の Gmail
-          アカウントから Gmail API（送信の権限だけ）で送ります。このサービスがあなたの Gmail
+          Google：ログインに Google の OAuth を使います。このサービスがあなたの Gmail
           を読んだり、あなたのアカウントからメールを送ったりすることはありません。
         </li>
+        <li>
+          Resend：購入通知とお問い合わせの通知を送るため、宛先、返信先、メールの内容を渡します。
+        </li>
+        <li>Purelymail：サポート窓口でお問い合わせを受信し、返信するために使います。</li>
         <li>
           Cloudflare
           Turnstile：お問い合わせのフォームで、ボットによる送信を防ぐために使います。確認のため、ブラウザの情報と接続元の

@@ -8,12 +8,21 @@ export default defineConfig({
     compatibility_date: "2026-02-24",
   },
   // 公開のしかた。書いておかないと、Void は今の Worker の設定を引き継げずにデプロイを止める。
-  // 独自ドメインはないので、workers.dev（https://kumamorun-project.happa-q6-6p.workers.dev）だけで出す。
+  // 同名の旧 D1 と取り違えないよう、byhappa.com 側のアカウントと DB を指定する。
   // preview_urls は、デプロイ時に新しい版を本番に切り替える前の確認に使う。
   cloudflare: {
+    account_id: "6604eb14c767825e28ceee1b312a0a5c",
+    d1_databases: [
+      {
+        binding: "DB",
+        database_name: "kumamorun-project-db",
+        database_id: "a31a1585-4e7a-4dbf-9cc7-4bc42e932367",
+        migrations_dir: "./db/migrations",
+      },
+    ],
     workers_dev: true,
     preview_urls: true,
-    routes: [],
+    routes: [{ pattern: "kumamorun.byhappa.com", custom_domain: true }],
   },
   head: {
     title: "くまもーるん",

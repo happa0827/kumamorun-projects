@@ -1,24 +1,49 @@
 {
   "version": 1,
   "source": {
-    "workers_dev": true,
-    "preview_urls": true,
-    "routes": []
-  },
-  "resolved": {
-    "account_id": "4ad545133ba79fd6ea8508770b8cceb3",
+    "account_id": "6604eb14c767825e28ceee1b312a0a5c",
     "d1_databases": [
       {
         "binding": "DB",
         "database_name": "kumamorun-project-db",
-        "database_id": "1ab2af78-443b-4fa9-829d-d3b756b2de9d",
+        "database_id": "a31a1585-4e7a-4dbf-9cc7-4bc42e932367",
         "migrations_dir": "./db/migrations"
       }
     ],
-    "name": "kumamorun-project",
     "workers_dev": true,
     "preview_urls": true,
-    "routes": []
+    "routes": [
+      {
+        "pattern": "kumamorun.byhappa.com",
+        "custom_domain": true
+      }
+    ]
   },
-  "text": "{\n  \"account_id\": \"4ad545133ba79fd6ea8508770b8cceb3\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"kumamorun-project-db\",\n      \"database_id\": \"1ab2af78-443b-4fa9-829d-d3b756b2de9d\",\n      \"migrations_dir\": \"./db/migrations\"\n    }\n  ],\n  \"name\": \"kumamorun-project\",\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": []\n}\n"
+  "resolved": {
+    "account_id": "6604eb14c767825e28ceee1b312a0a5c",
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "kumamorun-project-db",
+        "database_id": "a31a1585-4e7a-4dbf-9cc7-4bc42e932367",
+        "migrations_dir": "./db/migrations"
+      }
+    ],
+    "workers_dev": true,
+    "preview_urls": true,
+    "routes": [
+      {
+        "pattern": "kumamorun.byhappa.com",
+        "custom_domain": true
+      }
+    ],
+    "name": "kumamorun-project",
+    "kv_namespaces": [
+      {
+        "binding": "KV",
+        "id": "757953db48cc42eeb690e48a6994817d"
+      }
+    ]
+  },
+  "text": "// void:published-traffic:v1:eyJ3b3JrZXJzX2RldiI6dHJ1ZSwicHJldmlld191cmxzIjp0cnVlLCJyb3V0ZXMiOlt7InBhdHRlcm4iOiJrdW1hbW9ydW4uYnloYXBwYS5jb20iLCJjdXN0b21fZG9tYWluIjp0cnVlfV19\n{\n  \"account_id\": \"6604eb14c767825e28ceee1b312a0a5c\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"kumamorun-project-db\",\n      \"database_id\": \"a31a1585-4e7a-4dbf-9cc7-4bc42e932367\",\n      \"migrations_dir\": \"./db/migrations\"\n    }\n  ],\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": [\n    {\n      \"pattern\": \"kumamorun.byhappa.com\",\n      \"custom_domain\": true\n    }\n  ],\n  \"name\": \"kumamorun-project\",\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"757953db48cc42eeb690e48a6994817d\"\n    }\n  ]\n}\n"
 }

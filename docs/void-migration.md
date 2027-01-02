@@ -157,7 +157,7 @@ CREATE TABLE avatars (
 - 購入は `progress.flowers` を減らす。花が増えるのはアプリの開花（`/evolve`）、減るのはサイトの購入だけ。
 - **アプリへの約束**: 花の数は、サーバーの値を正とする。`/sync` と `/evolve` の応答（409 の `current` を含む）の `flowers` で、手元の値を上書きする。手元で花を数え直して送ることはしない（その API もない）。
 - 購入は花の減算と記録の追加を1つのトランザクションで書く。花が足りなければ `CHECK (flowers >= 0)` で取り消す。
-- 購入の通知メールは Gmail API で送る（`src/server/gmail.ts`。本番には送信元のドメインがないため）。Google ログインの OAuth クライアントに、`gmail.send` のスコープで取ったリフレッシュトークン `GMAIL_REFRESH_TOKEN` と送信元 `GMAIL_SENDER` を足すと有効になる。そろっていなければ、開発のときだけ Void のローカルの受け箱に送る。
+- 購入とお問い合わせの通知は `src/server/mail.ts` から Resend API で送る。開発時は常に Void のローカル受信箱を使う。本番は `RESEND_API_KEY` がなければ通知を送らない。切り替え手順は [独自ドメイン移行計画](domain-migration.md) を参照。
 
 ### ライブ状況の形
 

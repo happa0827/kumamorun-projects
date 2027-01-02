@@ -1,14 +1,13 @@
 // お問い合わせとフィードバック（/contact、/api/contact）。ログインしていなくても送れる。
-// D1 に残してから、運営者（GMAIL_SENDER）にメールで知らせる。メールを送れなくても内容は D1 に残る。
+// D1 に残してから、サポート窓口にメールで知らせる。メールを送れなくても内容は D1 に残る。
 // ボット対策は3つ重ねる（routes/api/contact.ts）:
 //   1. おとり欄: 人には見えない欄。入っていたらボットとみなし、送れたふりをして捨てる
 //   2. 回数の上限: IP ごとと全体で数える（rate-limit.ts）
 //   3. Cloudflare Turnstile: 人かどうかを Cloudflare に確かめる（turnstile.ts）
 import { contactMessages } from "@schema";
 import { db, eq } from "void/db";
-import { sendEmail } from "void/email";
 import { z } from "zod";
-import { gmailConfigured, gmailSender, sendGmail } from "./gmail";
+import { sendNotification } from "./mail";
 import type { Limit } from "./rate-limit";
 
 export const CATEGORIES = ["question", "bug", "idea", "other"] as const;
@@ -37,7 +36,7 @@ const DAY_MS = 24 * HOUR_MS;
 
 /**
  * 送れる回数。人なら1時間に数回で足りる。全体の上限は、IP を変えて大量に送られたときに
- * Gmail の送信の上限（個人のアカウントで1日500通）を使い切らないためのもの。
+ * 大量の通知メールが送られないようにするためのもの。
  */
 export function contactLimits(ip: string | undefined): Limit[] {
   return [
@@ -88,9 +87,6 @@ const dateFormat = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
 });
 
-const DEV_FROM = "くまもーるん <noreply@kumamorun.localhost>";
-const DEV_TO = "contact@kumamorun.localhost";
-
 async function notify(id: string, input: ContactInput, createdAt: number): Promise<boolean> {
   const label = CATEGORY_LABELS[input.category];
   // 件名には本文の頭だけを入れる（長い件名や改行を避ける）
@@ -113,15 +109,7 @@ async function notify(id: string, input: ContactInput, createdAt: number): Promi
     replyTo: input.email,
   };
   try {
-    const sender = gmailSender();
-    if (gmailConfigured() && sender) {
-      await sendGmail({ to: [sender], ...mail });
-      return true;
-    }
-    if (!import.meta.env.DEV) return false;
-    const result = await sendEmail({ from: DEV_FROM, to: [DEV_TO], ...mail });
-    if (result.ok) return true;
-    console.error("[contact] 通知を送れませんでした", result);
+    return await sendNotification({ kind: "contact", ...mail });
   } catch (error) {
     console.error("[contact] 通知を送れませんでした", error);
   }

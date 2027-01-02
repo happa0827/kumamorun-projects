@@ -3,9 +3,8 @@
 // ここでは品と通知先を D1 に持ち、花の減算と購入の記録を1つのトランザクションで書く。
 import { progress, purchases, shop } from "@schema";
 import { and, db, desc, eq, sql } from "void/db";
-import { sendEmail } from "void/email";
 import { z } from "zod";
-import { gmailConfigured, sendGmail } from "./gmail";
+import { mailEnabled, sendNotification } from "./mail";
 
 /** 品の数の上限。旧版と同じ。 */
 export const MAX_ITEMS = 5;
@@ -21,16 +20,6 @@ export const DEFAULT_ITEMS: ShopItem[] = [
   { id: "default-3", name: "コーラ", price: 1 },
   { id: "default-4", name: "マック", price: 3 },
 ];
-
-/**
- * 購入の通知メールを送るか。本番には送信元のドメインがないので、Gmail API で送る（gmail.ts）。
- * Gmail の設定がそろっていれば、開発でも本番でも Gmail で送る。
- * そろっていなければ、開発のときだけ Void のローカルの受け箱に送る。
- */
-export function purchaseMailEnabled(): boolean {
-  return gmailConfigured() || import.meta.env.DEV;
-}
-const DEV_FROM = "くまもーるん <noreply@kumamorun.localhost>";
 
 export const ShopItem = z.object({
   id: z.string().min(1).max(64),
@@ -105,7 +94,7 @@ export async function readShop(accountId: string) {
     ...config,
     flowers: p?.flowers ?? 0,
     purchases: recent,
-    mailEnabled: purchaseMailEnabled(),
+    mailEnabled: mailEnabled(),
     limits: { items: MAX_ITEMS, notifyEmails: MAX_NOTIFY_EMAILS },
   };
 }
@@ -245,7 +234,7 @@ async function notifyPurchase(
     buyerName,
   }: { itemName: string; price: number; purchasedAt: number; buyerName: string },
 ): Promise<boolean> {
-  if (!purchaseMailEnabled() || emails.length === 0) return false;
+  if (!mailEnabled() || emails.length === 0) return false;
   // 名前のないアカウントなら「〇〇が」を省く
   const buyer = buyerName.trim() ? `${buyerName.trim()}が` : "";
   const mail = {
@@ -254,20 +243,7 @@ async function notifyPurchase(
     text: `${dateFormat.format(purchasedAt)}に${buyer}${itemName}とくまーる${price}個を引き換えました。商品を渡し、サイトでチェックを入れてください。`,
   };
   try {
-    if (gmailConfigured()) {
-      await sendGmail(mail);
-      return true;
-    }
-    const result = await sendEmail({ from: DEV_FROM, ...mail });
-    if (result.ok) return true;
-    const detail =
-      "error" in result
-        ? `${result.error.code}: ${result.error.message}`
-        : result.deliveries
-            .filter((d) => !d.ok)
-            .map((d) => `${d.recipient} ${d.error.code}`)
-            .join(", ");
-    console.error(`[shop] 購入通知を送れませんでした ${detail}`);
+    return await sendNotification({ kind: "purchase", ...mail });
   } catch (error) {
     console.error("[shop] 購入通知を送れませんでした", error);
   }
