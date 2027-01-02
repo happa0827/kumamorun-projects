@@ -38,6 +38,7 @@ function failure(status: number, action: string) {
 }
 
 function Welcome({ next, name }: { next: string; name: string }) {
+  const [updates, setUpdates] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [checking, setChecking] = useState(false);
@@ -51,7 +52,7 @@ function Welcome({ next, name }: { next: string; name: string }) {
     const response = await fetch("/api/account/kind", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(choice),
+      body: JSON.stringify({ ...choice, updates }),
     });
     if (response.ok || response.status === 409) {
       // 409 はもう選んである（別のタブなど）。どちらでも先へ進む。
@@ -99,6 +100,13 @@ function Welcome({ next, name }: { next: string; name: string }) {
           open={error !== null}
           onDismiss={() => setError(null)}
         />
+        <label className="row">
+          <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
+          新機能や改善などのアップデート情報をメールで受け取る（任意）
+        </label>
+        <p className="muted">
+          設定からいつでも変更できます。サービスの利用に必要な重要なお知らせは別途届きます。
+        </p>
         <ul className="cards">
           <li>
             <Card

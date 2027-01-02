@@ -3,6 +3,7 @@ import { getUser } from "void/auth";
 import { isAdmin, listAccounts } from "../src/server/admin";
 import { characterStatus } from "../src/server/edition";
 import { KIND_LABEL } from "../src/server/family";
+import { history } from "../src/server/announcements";
 
 export type Props = InferProps<typeof loader>;
 
@@ -12,11 +13,16 @@ export const loader = defineHandler(async (c) => {
   // 管理者でなければ、ページがあることも見せない
   if (!isAdmin(user)) return c.notFound();
 
-  const [accounts, characters] = await Promise.all([listAccounts(), characterStatus()]);
+  const [accounts, characters, announcements] = await Promise.all([
+    listAccounts(),
+    characterStatus(),
+    history(),
+  ]);
   return {
     adminId: user.id,
     accounts: accounts.map((a) => ({ ...a, kindLabel: a.kind ? KIND_LABEL[a.kind] : null })),
     characters,
+    announcements,
   };
 });
 

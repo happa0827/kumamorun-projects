@@ -53,12 +53,54 @@ function Settings({ user, devices }: Loaded) {
           />
         </div>
       </section>
+      {user.email && <MailSettings initial={user.updates} />}
       {/* 親は端末を持たないが、親を選ぶ前からの端末が残っていれば出す */}
       {(user.kind !== "parent" || devices.length > 0) && (
         <Devices initial={devices} parent={user.kind === "parent"} />
       )}
       <Passkeys />
     </>
+  );
+}
+
+function MailSettings({ initial }: { initial: boolean }) {
+  const [enabled, setEnabled] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const router = useRouter();
+  async function toggle() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/account/updates", {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ enabled: !enabled }),
+      });
+      if (!response.ok) throw new Error();
+      setEnabled(!enabled);
+      setMessage(
+        enabled ? "アップデート情報の配信を停止しました" : "アップデート情報の配信を登録しました",
+      );
+      void router.refresh();
+    } catch {
+      setMessage("変更できませんでした。ページを読み直してからお試しください。");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="panel" aria-labelledby="mail-title">
+      <h2 id="mail-title">メール通知</h2>
+      <label className="row">
+        <input type="checkbox" checked={enabled} disabled={busy} onChange={toggle} />
+        新機能や改善などのアップデート情報を受け取る
+      </label>
+      <p className="muted">
+        メンテナンスや障害など、サービスの利用に必要なお知らせはこの設定にかかわらず届きます。
+      </p>
+      <span role="status">{busy ? "保存中…" : message}</span>
+    </section>
   );
 }
 

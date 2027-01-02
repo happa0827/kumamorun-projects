@@ -1,5 +1,7 @@
 SELECT 'account' AS table_name, COUNT(*) AS row_count FROM "account"
 UNION ALL
+SELECT 'announcements' AS table_name, COUNT(*) AS row_count FROM "announcements"
+UNION ALL
 SELECT 'approvals' AS table_name, COUNT(*) AS row_count FROM "approvals"
 UNION ALL
 SELECT 'avatars' AS table_name, COUNT(*) AS row_count FROM "avatars"
@@ -35,6 +37,8 @@ UNION ALL
 SELECT 'settings' AS table_name, COUNT(*) AS row_count FROM "settings"
 UNION ALL
 SELECT 'shop' AS table_name, COUNT(*) AS row_count FROM "shop"
+UNION ALL
+SELECT 'update_subscriptions' AS table_name, COUNT(*) AS row_count FROM "update_subscriptions"
 UNION ALL
 SELECT 'user' AS table_name, COUNT(*) AS row_count FROM "user"
 UNION ALL

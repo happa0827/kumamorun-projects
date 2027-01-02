@@ -3,6 +3,7 @@ import { defineHandler, defineHead, type InferProps } from "void";
 import { and, db, desc, eq, isNull } from "void/db";
 import { KIND_LABEL, visibleEmail } from "../src/server/family";
 import { loadViewer } from "../src/server/viewer";
+import { subscribed } from "../src/server/subscriptions";
 
 export type Props = InferProps<typeof loader>;
 
@@ -26,6 +27,7 @@ export const loader = defineHandler(async (c) => {
     user: {
       // 親が作った子供は仮のメールアドレスなので出さない（null）
       email: visibleEmail(viewer.email),
+      updates: await subscribed(viewer.id, viewer.email),
       name: viewer.name,
       image: viewer.image,
       kind: viewer.member.kind,

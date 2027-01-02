@@ -229,3 +229,27 @@ export const liveStatus = sqliteTable("live_status", {
   bodyJson: text("body_json").notNull(),
   updatedAt: integer("updated_at").notNull(),
 });
+
+/** 行がある間だけアップデート情報を購読する。再登録時は停止用のトークンを更新する。 */
+export const updateSubscriptions = sqliteTable("update_subscriptions", {
+  accountId: text("account_id").primaryKey(),
+  email: text("email").notNull(),
+  token: text("token").notNull().unique(),
+  subscribedAt: integer("subscribed_at").notNull(),
+});
+
+/** 一斉メールの予約と受付結果。本文や宛先一覧は保存しない。 */
+export const announcements = sqliteTable(
+  "announcements",
+  {
+    id: text("id").primaryKey(),
+    adminId: text("admin_id").notNull(),
+    category: text("category").notNull(),
+    audience: text("audience").notNull(),
+    subject: text("subject").notNull(),
+    recipients: integer("recipients").notNull(),
+    status: text("status").notNull(),
+    createdAt: integer("created_at").notNull(),
+  },
+  (t) => [index("announcements_time").on(t.createdAt)],
+);

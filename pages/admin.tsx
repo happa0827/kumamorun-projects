@@ -7,6 +7,7 @@ import { Button } from "@/components/arc/button/button";
 import { EmptyState } from "@/components/arc/empty-state/empty-state";
 import { ConfirmDialog } from "../src/components/confirm-dialog";
 import type { Props } from "./admin.server";
+import { AnnouncementPanel } from "../src/components/announcement-panel";
 
 const date = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeZone: "Asia/Tokyo" });
 /** 配信待ちの版があるときに、配っている版を読み直す間隔 */
@@ -27,6 +28,7 @@ export default function AdminPage(props: Props) {
   return (
     <>
       <Approvals initial={props.accounts} adminId={props.adminId} />
+      <AnnouncementPanel initial={props.announcements} />
       <Characters initial={props.characters} />
     </>
   );

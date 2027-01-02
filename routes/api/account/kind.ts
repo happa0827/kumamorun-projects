@@ -11,16 +11,19 @@ import { z } from "zod";
 import { parseBody } from "../../../src/server/body";
 import { chooseKind, type ChooseResult, joinWithInvite } from "../../../src/server/family";
 import { limitInviteAttempt } from "../../../src/server/invite-limit";
+import { setSubscription } from "../../../src/server/subscriptions";
 
 const Body = z.union([
-  z.object({ kind: z.enum(["adult", "parent"]) }),
-  z.object({ inviteCode: z.string().trim().min(1).max(40) }),
+  z.object({ kind: z.enum(["adult", "parent"]), updates: z.boolean().optional() }),
+  z.object({ inviteCode: z.string().trim().min(1).max(40), updates: z.boolean().optional() }),
 ]);
 
 export const POST = defineHandler(async (c) => {
   const user = requireAuth(c);
   const body = await parseBody(c, Body);
   if (!body.ok) return body.response;
+  if (body.data.updates && c.req.header("origin") !== new URL(c.req.url).origin)
+    return c.json({ error: "origin" }, 403);
 
   let result: ChooseResult;
   if ("kind" in body.data) {
@@ -30,7 +33,10 @@ export const POST = defineHandler(async (c) => {
     if (limited) return limited;
     result = await joinWithInvite(user.id, body.data.inviteCode);
   }
-  if (result.ok) return { kind: result.kind };
+  if (result.ok) {
+    if (body.data.updates) await setSubscription(user, true);
+    return { kind: result.kind };
+  }
   const status = { already_chosen: 409, invalid_code: 400, family_full: 403 } as const;
   return c.json({ error: result.error }, status[result.error]);
 });

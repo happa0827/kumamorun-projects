@@ -461,6 +461,16 @@ tbody tr {
   gap: 1rem;
 }
 
+.announcement-preview {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+  justify-items: start;
+}
+
 .field {
   display: grid;
   min-width: 0;
